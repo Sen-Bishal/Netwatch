@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Development\ALKMY\netwatch\build\CMakeFiles\4b88fab711dade1ec087121dc75d09f4\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{3B922DB0-5F99-3F58-AF58-E65D426F5FBE}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
