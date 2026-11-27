@@ -4,15 +4,6 @@
     <ClCompile Include="C:\Development\ALKMY\netwatch\src\main.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Development\ALKMY\netwatch\src\wifi_monitor_win.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="C:\Development\ALKMY\netwatch\src\conn_scanner_win.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="C:\Development\ALKMY\netwatch\src\ping_probe_win.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="C:\Development\ALKMY\netwatch\CMakeLists.txt" />

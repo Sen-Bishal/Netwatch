@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.compiler }}, asan=${{ matrix.asan }}, notcurses=${{ matrix.notcurses }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - compiler: gcc
+            cc: gcc
+            asan: OFF
+            notcurses: ON
+          - compiler: clang
+            cc: clang
+            asan: ON
+            notcurses: ON
+          - compiler: gcc
+            cc: gcc
+            asan: OFF
+            notcurses: OFF
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Notcurses dev package
+        if: matrix.notcurses == 'ON'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libnotcurses-core-dev
+      - name: Configure
+        env:
+          CC: ${{ matrix.cc }}
+        run: cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DNETWATCH_ENABLE_ASAN=${{ matrix.asan }} -DNETWATCH_USE_NOTCURSES=${{ matrix.notcurses }}
+      - name: Build
+        run: cmake --build build -j
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Benchmark
+        run: ./build/bench_netwatch
+      - name: Package Linux Binary
+        if: startsWith(github.ref, 'refs/tags/v') && matrix.asan == 'OFF' && matrix.notcurses == 'ON'
+        run: |
+          mkdir -p dist
+          cp build/netwatch dist/netwatch-linux-x64
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v') && matrix.asan == 'OFF' && matrix.notcurses == 'ON'
+        with:
+          name: netwatch-linux-x64
+          path: dist/netwatch-linux-x64
+
+  windows:
+    name: Windows (${{ matrix.env_name }})
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          - env_name: MSVC
+            generator: "Visual Studio 17 2022"
+            extra_args: "-A x64"
+          - env_name: MinGW-GCC
+            generator: "MinGW Makefiles"
+            extra_args: "-DCMAKE_BUILD_TYPE=Release"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -G "${{ matrix.generator }}" ${{ matrix.extra_args }}
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Benchmark
+        run: |
+          if (Test-Path build/Release/bench_netwatch.exe) { ./build/Release/bench_netwatch.exe }
+          else { ./build/bench_netwatch.exe }
+      - name: Package Windows Binary
+        if: startsWith(github.ref, 'refs/tags/v') && matrix.env_name == 'MSVC'
+        run: |
+          mkdir -p dist
+          cp build/Release/netwatch.exe dist/netwatch-windows-x64.exe
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v') && matrix.env_name == 'MSVC'
+        with:
+          name: netwatch-windows-x64
+          path: dist/netwatch-windows-x64.exe
+
+  release:
+    needs: [linux, windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/netwatch-linux-x64/netwatch-linux-x64
+            artifacts/netwatch-windows-x64/netwatch-windows-x64.exe

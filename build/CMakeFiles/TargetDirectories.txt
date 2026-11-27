@@ -1,3 +1,8 @@
+C:/Development/ALKMY/netwatch/build/CMakeFiles/netwatch_core.dir
 C:/Development/ALKMY/netwatch/build/CMakeFiles/netwatch.dir
+C:/Development/ALKMY/netwatch/build/CMakeFiles/test_dns_cache.dir
+C:/Development/ALKMY/netwatch/build/CMakeFiles/test_tracker_matcher.dir
+C:/Development/ALKMY/netwatch/build/CMakeFiles/bench_netwatch.dir
+C:/Development/ALKMY/netwatch/build/CMakeFiles/RUN_TESTS.dir
 C:/Development/ALKMY/netwatch/build/CMakeFiles/ALL_BUILD.dir
 C:/Development/ALKMY/netwatch/build/CMakeFiles/ZERO_CHECK.dir

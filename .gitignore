@@ -1,0 +1,7 @@
+build/
+build-asan/
+dist/
+*.exe
+*.obj
+*.pdb
+test_blocklist_tmp.txt
